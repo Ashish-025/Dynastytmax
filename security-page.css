@@ -2,7 +2,7 @@
     --ssi-ink: #07101f;
     --ssi-panel: #111a2a;
     --ssi-muted: #aeb8cb;
-    --ssi-red: #ed1d2d;
+    --ssi-violet: #a78bfa;
     --ssi-line: rgba(255, 255, 255, .12);
     color: #f6f7fb;
     background: #07101f;
@@ -45,7 +45,7 @@
 
 .ssi-eyebrow { gap: 9px; margin-bottom: 20px; }
 .ssi-eyebrow > span,
-.ssi-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ssi-red); box-shadow: 0 0 0 4px rgba(237, 29, 45, .15); }
+.ssi-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ssi-violet); box-shadow: 0 0 0 4px rgba(167, 139, 250, .18); }
 
 .ssi-hero h1 {
     max-width: 700px;
@@ -57,7 +57,7 @@
     text-transform: uppercase;
 }
 
-.ssi-hero h1 em { color: var(--ssi-red); font-style: normal; }
+.ssi-hero h1 em { color: var(--ssi-violet); font-style: normal; }
 
 .ssi-hero-copy > p {
     max-width: 590px;
@@ -69,13 +69,13 @@
 
 .ssi-proof-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ssi-proof-list li { display: flex; align-items: flex-start; gap: 11px; color: #d4d9e4; font-size: 14px; line-height: 1.45; }
-.ssi-proof-list li::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: var(--ssi-red); }
+.ssi-proof-list li::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: var(--ssi-violet); }
 
 .ssi-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .ssi-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid transparent; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
 .ssi-button:hover { transform: translateY(-2px); }
-.ssi-button-primary { border-color: var(--ssi-red); background: var(--ssi-red); }
-.ssi-button-primary:hover { border-color: #671ef3; background: #671ef3; }
+.ssi-button-primary { border-color: #671ef3; background: #671ef3; }
+.ssi-button-primary:hover { border-color: #5717d6; background: #5717d6; }
 .ssi-button-outline { border-color: rgba(255,255,255,.32); background: transparent; }
 .ssi-button-outline:hover { border-color: #fff; }
 .ssi-button:focus-visible,
@@ -97,7 +97,7 @@
 .ssi-section-heading .ssi-kicker { margin-bottom: 13px; }
 .ssi-section-heading h2 { margin: 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.07; letter-spacing: -.035em; text-transform: uppercase; }
 .ssi-section-heading p { max-width: 640px; margin: 13px 0 0; font-size: 14px; line-height: 1.7; }
-.ssi-section-heading-dark .ssi-kicker { color: #ef5660; }
+.ssi-section-heading-dark .ssi-kicker { color: #a78bfa; }
 .ssi-section-heading-dark h2 { color: #f4f6fb; }
 .ssi-section-heading-dark p { color: #aeb8cb; }
 
@@ -110,7 +110,7 @@
 .ssi-service-icon svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ssi-service-card h3 { margin: 0 0 7px; color: #f5f6fa; font-size: 15px; text-transform: uppercase; }
 .ssi-service-card p { margin: 0; color: #b4bfd0; font-size: 12px; line-height: 1.55; }
-.ssi-service-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: #f15a64; font-size: 11px; font-weight: 700; }
+.ssi-service-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: #7c3aed; font-size: 11px; font-weight: 700; }
 .ssi-service-more b { font-size: 16px; font-weight: 400; transition: transform .2s ease; }
 .ssi-service-card:hover .ssi-service-more b { transform: translateX(3px); }
 
@@ -126,18 +126,18 @@
 .ssi-product-card:hover .ssi-product-image > img,.ssi-product-card:focus-visible .ssi-product-image > img { transform: scale(1.07); }
 .ssi-product-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 9px; padding: 22px; color: #fff; background: linear-gradient(180deg, rgba(5,12,24,.04) 10%, rgba(5,12,24,.92) 100%); opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; }
 .ssi-product-card:hover .ssi-product-overlay,.ssi-product-card:focus-visible .ssi-product-overlay { opacity: 1; transform: translateY(0); }
-.ssi-product-tag { color: #ff8088; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.ssi-product-tag { color: #c4b5fd; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
 .ssi-product-overlay > strong { max-width: 290px; font-size: 17px; line-height: 1.25; }
 .ssi-product-link { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 11px; font-weight: 700; }
-.ssi-product-link b { color: #ff5a65; font-size: 17px; }
+.ssi-product-link b { color: #c4b5fd; font-size: 17px; }
 .ssi-product-caption { display: flex; min-height: 61px; align-items: center; gap: 13px; padding: 13px 16px; }
-.ssi-product-caption > span { color: var(--ssi-red); font-size: 10px; font-weight: 700; }
+.ssi-product-caption > span { color: #7c3aed; font-size: 10px; font-weight: 700; }
 .ssi-product-caption h3 { margin: 0; color: #111a2a; font-size: 14px; line-height: 1.35; }
 
 .ssi-contact-band { padding: 34px 0; background: #0b1423; }
 .ssi-contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .ssi-contact-inner h2 { margin: 8px 0 0; color: #f5f7fc; font-size: clamp(22px, 3vw, 32px); }
-.ssi-contact-inner .ssi-kicker { color: #f15a64; }
+.ssi-contact-inner .ssi-kicker { color: #a78bfa; }
 .ssi-contact-inner .ssi-button { flex: 0 0 auto; }
 
 .ssi-floating-actions {
@@ -302,3 +302,265 @@ html:not([data-theme="dark"]) .ssi-service-icon { color: #671ef3; }
 html:not([data-theme="dark"]) .ssi-service-card h3 { color: #0a2540; }
 html:not([data-theme="dark"]) .ssi-service-card p { color: #666666; }
 html:not([data-theme="dark"]) .ssi-service-more { color: #671ef3; }
+
+/* =========================================================
+   HERO, in the look of the Dynasty Max promo video ("Protect." scene):
+   deep navy with violet and magenta glows over a faint grid, a small violet
+   label, a big "Protect." with a two-line subtitle (white, then violet), check-box
+   bullets, gradient pill buttons, and the camera photo in a rounded card with a
+   violet glow, a viewfinder frame, REC, the camera's clock and a motion-alert chip.
+   The rules start with html[data-theme] body so the site-wide label and title
+   styles (theme-light.css, spark-light.css, spark-motion.css) don't override them.
+   ========================================================= */
+html[data-theme] body .ssi-hero {
+    padding: clamp(64px, 8vw, 112px) 0;
+    background:
+        linear-gradient(rgba(167, 139, 250, .05) 1px, transparent 1px) 0 0 / 56px 56px,
+        linear-gradient(90deg, rgba(167, 139, 250, .05) 1px, transparent 1px) 0 0 / 56px 56px,
+        radial-gradient(38% 55% at 12% 18%, rgba(124, 58, 237, .32), transparent 70%),
+        radial-gradient(34% 45% at 55% 0%, rgba(190, 24, 93, .22), transparent 70%),
+        radial-gradient(30% 45% at 90% 100%, rgba(11, 206, 252, .10), transparent 70%),
+        #07051a;
+}
+/* label: violet dot + small violet capitals */
+html[data-theme] body .ssi-hero .ssi-eyebrow,
+html[data-theme] body .ssi-hero .ssi-eyebrow.sl-eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #a78bfa !important;
+    -webkit-text-fill-color: #a78bfa !important;
+    background: none !important;
+    animation: none !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+}
+html[data-theme] body .ssi-hero .ssi-eyebrow::first-letter { text-transform: uppercase; }
+html[data-theme] body .ssi-hero .ssi-eyebrow > span { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 0 4px rgba(167, 139, 250, .16); }
+/* "Protect." then "CCTV, biometrics / & access control" */
+html[data-theme] body .ssi-hero #ssi-title {
+    max-width: 640px;
+    color: #fff;
+    font-weight: 800 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1 !important;
+}
+html[data-theme] body .ssi-hero .ssi-h-word { display: block; font-size: clamp(52px, 7vw, 92px); }
+html[data-theme] body .ssi-hero .ssi-h-sub { display: block; margin-top: 18px; font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; }
+html[data-theme] body .ssi-hero .ssi-h-sub em {
+    display: block;
+    font-style: normal;
+    background: linear-gradient(90deg, #a78bfa 0%, #c084fc 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+html[data-theme] body .ssi-hero .ssi-hero-copy > p { color: #b9bdd6; }
+/* check-box bullets */
+html[data-theme] body .ssi-hero .ssi-proof-list { gap: 13px; }
+html[data-theme] body .ssi-hero .ssi-proof-list li { align-items: center; gap: 13px; color: #e4e6f2; font-size: 15px; }
+html[data-theme] body .ssi-hero .ssi-proof-list li::before {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border-radius: 6px;
+    background: rgba(167, 139, 250, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+/* buttons: gradient pill and outline pill */
+html[data-theme] body .ssi-hero .ssi-button { min-height: 50px; padding: 0 26px; border-radius: 999px; font-size: 14px; }
+html[data-theme] body .ssi-hero .ssi-button-primary {
+    border: 0;
+    background: linear-gradient(90deg, #671ef3 0%, #a21caf 60%, #ff026a 100%);
+    box-shadow: 0 12px 30px -10px rgba(190, 24, 93, .65);
+}
+html[data-theme] body .ssi-hero .ssi-button-primary:hover { background: linear-gradient(90deg, #5717d6 0%, #8b1a99 60%, #e0025d 100%); }
+html[data-theme] body .ssi-hero .ssi-button-outline { border-color: rgba(196, 181, 253, .4); }
+html[data-theme] body .ssi-hero .ssi-button-outline:hover { border-color: #c4b5fd; background: rgba(167, 139, 250, .08); }
+/* the camera card */
+html[data-theme] body .ssi-hero .ssi-hero-visual {
+    aspect-ratio: 1.34;
+    border: 1px solid rgba(196, 181, 253, .35);
+    border-radius: 28px;
+    background: #120c36;
+    box-shadow: 0 30px 80px -24px rgba(124, 58, 237, .7), 0 0 0 1px rgba(124, 58, 237, .15);
+}
+html[data-theme] body .ssi-hero .ssi-hero-visual > img { object-position: center; }
+html[data-theme] body .ssi-hero .ssi-visual-shade { background: linear-gradient(180deg, rgba(7, 5, 26, 0) 55%, rgba(7, 5, 26, .55) 100%); }
+.ssi-cam-frame { position: absolute; inset: 18px; pointer-events: none; }
+.ssi-cam-frame i { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(255, 255, 255, .85); }
+.ssi-cam-frame i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.ssi-cam-frame i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.ssi-cam-frame i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.ssi-cam-frame i:nth-child(4) { right: 0; bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.ssi-cam-rec, .ssi-cam-id {
+    position: absolute;
+    top: 34px;
+    color: #fff;
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .08em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+.ssi-cam-rec { left: 44px; display: inline-flex; align-items: center; gap: 7px; }
+.ssi-cam-rec b { width: 9px; height: 9px; border-radius: 50%; background: #f0abfc; box-shadow: 0 0 10px #d946ef; animation: ssiRec 1s steps(1) infinite; }
+.ssi-cam-id { right: 44px; }
+@keyframes ssiRec { 50% { opacity: .25; } }
+html[data-theme] body .ssi-hero .ssi-visual-chip {
+    position: absolute;
+    left: 34px;
+    bottom: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    background: rgba(18, 12, 54, .82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+html[data-theme] body .ssi-hero .ssi-visual-chip .ssi-status-dot { background: #a78bfa; box-shadow: 0 0 0 4px rgba(167, 139, 250, .2); }
+@media (max-width: 760px) {
+    html[data-theme] body .ssi-hero .ssi-hero-visual { aspect-ratio: 1.3; border-radius: 22px; }
+    .ssi-cam-frame { inset: 12px; }
+    .ssi-cam-frame i { width: 22px; height: 22px; }
+    .ssi-cam-rec, .ssi-cam-id { top: 24px; font-size: 10.5px; }
+    .ssi-cam-rec { left: 30px; }
+    .ssi-cam-id { right: 30px; }
+    html[data-theme] body .ssi-hero .ssi-visual-chip { left: 22px; bottom: 22px; padding: 7px 12px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ssi-cam-rec b { animation: none; } }
+
+/* ---------- hero: the video's numbers, and a live-camera feel on the photo ---------- */
+html[data-theme] body .ssi-hero .ssi-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px clamp(26px, 4vw, 48px);
+    margin: 38px 0 0;
+    padding: 26px 0 0;
+    border-top: 1px solid rgba(167, 139, 250, .16);
+    list-style: none;
+}
+html[data-theme] body .ssi-hero .ssi-hero-stats li { display: flex; flex-direction: column; gap: 4px; }
+html[data-theme] body .ssi-hero .ssi-hero-stats b {
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+    background: linear-gradient(90deg, #a78bfa 0%, #c084fc 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+html[data-theme] body .ssi-hero .ssi-hero-stats span { color: #a9adc8; font-size: 13px; }
+/* a thin violet scan line sweeps down the camera view; the photo drifts in very slowly */
+.ssi-cam-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(196, 181, 253, .9) 30%, #f0abfc 50%, rgba(196, 181, 253, .9) 70%, transparent);
+    box-shadow: 0 0 18px 4px rgba(167, 139, 250, .45);
+    opacity: .7;
+    pointer-events: none;
+    animation: ssiScan 5.5s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes ssiScan { 0% { top: 0; opacity: 0; } 8% { opacity: .7; } 92% { opacity: .7; } 100% { top: 100%; opacity: 0; } }
+html[data-theme] body .ssi-hero .ssi-hero-visual > img { animation: ssiDrift 16s ease-in-out infinite alternate; }
+@keyframes ssiDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* ---------- product cards without a photo: designed tiles in the hero's colours ---------- */
+.ssi-art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #c4b5fd;
+    background:
+        linear-gradient(rgba(167, 139, 250, .07) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(167, 139, 250, .07) 1px, transparent 1px) 0 0 / 28px 28px,
+        radial-gradient(60% 70% at 30% 20%, rgba(124, 58, 237, .45), transparent 70%),
+        radial-gradient(50% 60% at 85% 90%, rgba(190, 24, 93, .3), transparent 70%),
+        #0b0726;
+    transition: transform .45s ease;
+}
+.ssi-product-card:hover .ssi-art, .ssi-product-card:focus-visible .ssi-art { transform: scale(1.05); }
+.ssi-art-chip {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    background: rgba(18, 12, 54, .85);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+.ssi-art-chip b { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 0 3px rgba(167, 139, 250, .22); }
+/* a phone showing two live camera views */
+.ssi-art-phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 34%;
+    max-width: 120px;
+    aspect-ratio: 9 / 17;
+    padding: 12px 7px 10px;
+    border: 2px solid rgba(196, 181, 253, .55);
+    border-radius: 18px;
+    background: #120c36;
+    box-shadow: 0 18px 40px -12px rgba(124, 58, 237, .8);
+    transform: rotate(-6deg);
+}
+.ssi-art-feed {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    background: url("assets/cases/cctv-surveillance.jpg") 30% 40% / cover;
+}
+.ssi-art-feed--b { background: url("images/security.jpg") 70% 50% / cover; }
+.ssi-art-feed i, .ssi-art-feed em {
+    position: absolute;
+    top: 5px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: rgba(7, 5, 26, .75);
+    color: #fff;
+    font: 700 7px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-style: normal;
+    letter-spacing: .06em;
+}
+.ssi-art-feed i { left: 5px; color: #f0abfc; }
+.ssi-art-feed em { right: 5px; }
+.ssi-art-bar { height: 5px; margin: 2px auto 0; width: 40%; border-radius: 3px; background: rgba(196, 181, 253, .4); }
+/* a fingerprint being read */
+.ssi-art-icon { width: 42%; max-width: 130px; height: auto; filter: drop-shadow(0 0 14px rgba(167, 139, 250, .65)); }
+.ssi-art-scan {
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    top: 22%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f0abfc, transparent);
+    box-shadow: 0 0 12px 3px rgba(240, 171, 252, .5);
+    animation: ssiPrint 2.6s ease-in-out infinite alternate;
+}
+@keyframes ssiPrint { to { top: 76%; } }
+@media (prefers-reduced-motion: reduce) {
+    .ssi-cam-scan, .ssi-art-scan { animation: none; display: none; }
+    html[data-theme] body .ssi-hero .ssi-hero-visual > img { animation: none; }
+}

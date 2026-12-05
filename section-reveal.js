@@ -115,6 +115,67 @@
         if (d) el.setAttribute("data-aos-delay", String(d));
     });
 
+    // 3. section by section: each block of the page (a direct child of <main> or <body>, e.g. a
+    //    section or the footer) rises and fades in as one as it comes into view, and everything
+    //    in it then follows in reading order, 80ms apart - all started by the section, not by
+    //    each piece reaching the screen. The hero keeps its own entrance.
+    function blockOf(el) {
+        var b = el;
+        while (b.parentElement && b.parentElement !== document.body && b.parentElement.tagName !== "MAIN") b = b.parentElement;
+        return b.parentElement ? b : null;
+    }
+    var blocks = [], order = new Map(), seq = 0;
+    [].forEach.call(document.querySelectorAll("[data-aos]"), function (el) {
+        var b = blockOf(el);
+        if (!b || b === el || b.closest(SKIP) || (heroEl && (b.contains(heroEl) || heroEl.contains(b)))) return;
+        if (!order.has(b)) { order.set(b, 0); blocks.push(b); }
+        var n = order.get(b);
+        order.set(b, n + 1);
+        if (!b.id) b.id = "dm-sec-" + (++seq);
+        el.setAttribute("data-aos-anchor", "#" + (window.CSS && CSS.escape ? CSS.escape(b.id) : b.id));
+        el.setAttribute("data-aos-anchor-placement", "top-bottom");
+        el.setAttribute("data-aos-delay", String(150 + Math.min(n, 10) * 80));
+    });
+    css.textContent +=
+        '[data-dm-sec]{opacity:0;translate:0 60px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1)}' +
+        '[data-dm-sec].dm-sec-in{opacity:1;translate:0 0}' +
+        '@media (prefers-reduced-motion:reduce){[data-dm-sec]{opacity:1;translate:none;transition:none}}';
+    blocks.forEach(function (b) { b.setAttribute("data-dm-sec", ""); });
+    function showSection(b) {
+        b.classList.add("dm-sec-in");
+        // once in place, hand the section back to its own styles (a leftover translate would
+        // change how fixed or sticky things inside it behave)
+        setTimeout(function () { b.removeAttribute("data-dm-sec"); b.classList.remove("dm-sec-in"); }, 1000);
+    }
+    var pending = [];
+    function reveal(b) {
+        var i = pending.indexOf(b);
+        if (i < 0) return;
+        pending.splice(i, 1);
+        showSection(b);
+    }
+    // a section shows once its top is 120px into the screen (or it is already above it)
+    function check() {
+        var h = window.innerHeight || document.documentElement.clientHeight;
+        pending.slice().forEach(function (b) { if (b.getBoundingClientRect().top < h - 120) reveal(b); });
+        if (!pending.length) { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); }
+    }
+    var queued = false;
+    function onScroll() { if (!queued) { queued = true; setTimeout(function () { queued = false; check(); }, 60); } }
+    function watchSections() {
+        pending = blocks.slice();
+        if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } });
+            }, { rootMargin: "0px 0px -120px 0px" });
+            blocks.forEach(function (b) { io.observe(b); });
+        }
+        // backup for the observer: a plain position check on scroll, so a section can never stay hidden
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        check();
+    }
+
     // once an element has appeared, drop the attributes: its own styles (hover lift,
     // photo zoom...) apply again, with no visible change (it is already in place)
     document.addEventListener("transitionend", function (e) {
@@ -123,6 +184,8 @@
             el.removeAttribute("data-aos");
             el.removeAttribute("data-aos-delay");
             el.removeAttribute("data-aos-card");
+            el.removeAttribute("data-aos-anchor");
+            el.removeAttribute("data-aos-anchor-placement");
             el.classList.remove("aos-init", "aos-animate");
         }
     });
@@ -132,6 +195,7 @@
         // DOMContentLoaded, which slow outside scripts can hold back (content stays hidden)
         AOS.init({ duration: 600, easing: "ease-in-out", once: true, mirror: false, startEvent: "dm:aos-start" });
         document.dispatchEvent(new Event("dm:aos-start"));
+        watchSections();
     }
     // start as soon as the page is parsed (this script runs at the end of <body>), never
     // waiting for slow images or outside files; behind the preloader, wait for it to go

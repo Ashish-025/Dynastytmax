@@ -1,9 +1,11 @@
 # sync-header.ps1
-# Copies the header from the home page (index.html) to every other page, so a change
-# made to the home page header shows on the whole site:
+# Copies the header and footer from the home page (index.html) to every other page, so a change
+# made to the home page header or footer shows on the whole site:
 #   - the four dropdowns (Resources, Services, Products, Industries): text, links,
 #     photos and icons
 #   - the company name in the header
+#   - the footer: the closing enquiry band and the footer below it (between the
+#     SITE FOOTER markers in index.html), with its WhatsApp script
 # The other pages keep their own header styles (header-v2.css) and phone menu.
 #
 # Run it after changing the home page header:
@@ -85,10 +87,51 @@ if ($mm.Success -and $ctas.Count -gt 0) {
     Write-Warning 'Phone menu not found in index.html: phone menus left as they are'
 }
 
+# footer: the home page's closing enquiry band and footer (between the SITE FOOTER markers),
+# with the script that sends the band's questions and buttons to WhatsApp
+$fm = [regex]::Match($indexHtml, '(?s)<!-- SITE FOOTER:.*?<!-- /SITE FOOTER -->')
+$wa = [regex]::Match($indexHtml, '(?s)<script>\r?\n/\* Dynasty Max: every "ask" button.*?</script>')
+$footer = $null
+if ($fm.Success -and $wa.Success) {
+    $footer = ($fm.Value -replace '<!-- /SITE FOOTER -->$', '') + $wa.Value + "`n<!-- /SITE FOOTER -->"
+    $footer = $footer -replace "`r`n", "`n"
+    # the other pages' stylesheets (style.css, palette-light.css, social-links.css) style their old
+    # footer by its class names (.dm-footer, .dm-logo, .site-social-links ...). The copy gets its own
+    # names (hf-...) so none of those rules reach it and it looks exactly as on the home page.
+    # ("#dm-services" in links is a place on the home page, not a class: left as it is.)
+    $footer = [regex]::Replace($footer, '(?<=[."\s])dm-(?=[a-zA-Z])', 'hf-')
+    $footer = $footer -replace 'site-social-links', 'hf-social-links' -replace 'site-instagram-dot', 'hf-instagram-dot' `
+                      -replace 'desktop-break', 'hf-break' -replace 'footer-services', 'hf-footer-services'
+    # the few SparkLayer kit rules the enquiry band uses (the home page loads the whole kit)
+    $kit = '<style>.sl-footer-band.sl-kit{--font-body:Geist,"Helvetica Neue",Inter,sans-serif;--font-display:"Geist Display",Geist,"Helvetica Neue",sans-serif;' +
+           'font-family:var(--font-body);color:#2a3a52;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left}' +
+           '.sl-footer-band .wrap{max-width:1160px;margin:0 auto;padding:0 24px}' +
+           '.sl-footer-band h2{margin:0;font-size:clamp(27px,3vw,39px);font-weight:600;line-height:1.15;letter-spacing:-.028em;text-transform:none}' +
+           '.sl-footer-band .accent{display:inline}</style>'
+    $footer = $footer -replace '(<!-- SITE FOOTER:[^\n]*\n)', ('$1' + $kit + "`n")
+} else {
+    Write-Warning 'Footer markers or WhatsApp script not found in index.html: footers left as they are'
+}
+
 foreach ($p in $pages) {
     $path = Join-Path $root $p
     $html = [System.IO.File]::ReadAllText($path, $utf8)
     $before = $html
+
+    if ($footer) {
+        $a = $html.IndexOf('<!-- SITE FOOTER:')
+        $bTag = '<!-- /SITE FOOTER -->'
+        $b = if ($a -ge 0) { $html.IndexOf($bTag, $a) } else { -1 }
+        if ($a -ge 0 -and $b -ge 0) {
+            $html = $html.Substring(0, $a) + $footer + $html.Substring($b + $bTag.Length)
+        } else {
+            # first run: the page's own footer is replaced by the home page one
+            $fx = [regex]::Match($html, '(?s)<footer class="dm-footer[^"]*">.*?</footer>')
+            if ($fx.Success) {
+                $html = $html.Substring(0, $fx.Index) + "<footer class=""dm-site-footer"">`n" + $footer + "`n</footer>" + $html.Substring($fx.Index + $fx.Length)
+            } else { Write-Warning "$p : footer not found, skipped" }
+        }
+    }
 
     $s = $html.IndexOf('        <nav class="desktop-nav"')
     $endTag = "`n        </nav>"
@@ -120,4 +163,4 @@ foreach ($p in $pages) {
         Write-Host "no change $p"
     }
 }
-Write-Host 'Done: the header on every page now matches index.html.'
+Write-Host 'Done: the header and footer on every page now match index.html.'

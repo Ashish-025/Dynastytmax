@@ -801,3 +801,33 @@ html[data-theme] body .dm-unb .dm-unb-cc-bar { font-family: Inter, "Helvetica Ne
     .site-header.hdr-v2 .hv-mnav.active .mnav > *,
     .site-header.hdr-v2 .hv-mnav .mnav-group[open] > .mnav-subs { animation: none; opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   LIGHT HEADER (<header class="site-header hdr-v2 hdr-light">): for white pages
+   (digital branding): a white bar with dark menu text, the name in the page's
+   blue -> purple -> pink gradient, and the same gradient "Get a Quote" pill.
+   The dropdown panels and phone menu are already light, so they stay as they are.
+   ========================================================= */
+html[data-theme] body .site-header.hdr-v2.hdr-light,
+html[data-theme] body .site-header.hdr-v2.hdr-light.scrolled,
+html[data-theme] body .site-header.hdr-v2.hdr-light.is-top {
+    background:
+        radial-gradient(40% 220% at 15% -80%, rgba(59, 91, 246, .07), transparent 70%),
+        radial-gradient(40% 220% at 85% -80%, rgba(217, 70, 239, .07), transparent 70%),
+        rgba(255, 255, 255, .97) !important;
+    border-bottom: 1px solid #eceef5;
+}
+html[data-theme] body .site-header.hdr-v2.hdr-light.scrolled { box-shadow: 0 10px 30px -18px rgba(16, 24, 64, .28); }
+html[data-theme] body .site-header.hdr-v2.hdr-light .hv-logo { color: #0a0a0a; }
+html[data-theme] body .site-header.hdr-v2.hdr-light .hv-logo span {
+    background: linear-gradient(90deg, #2f5cf6 0%, #8b5cf6 55%, #d946ef 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+html[data-theme] body .site-header.hdr-v2.hdr-light .nav-link,
+html[data-theme="light"]:has(.dm-fhero) body .site-header.hdr-v2.hdr-light:not(.scrolled) .nav-link { color: #0a2540; }
+html[data-theme] body .site-header.hdr-v2.hdr-light .nav-link:hover,
+html[data-theme] body .site-header.hdr-v2.hdr-light .nav-item.open > .nav-link { color: #5b36f5; opacity: 1; }
+html[data-theme] body .site-header.hdr-v2.hdr-light .mobile-menu-button span { background: #0a2540; }
+
