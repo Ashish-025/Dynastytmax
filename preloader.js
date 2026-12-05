@@ -1,7 +1,7 @@
-/*  Page preloader (home page), like usta.agency:
-      - a black screen with a small, thin, wide-spaced "DYNASTYMAX 0%" in the middle
-      - the number counts up with the page's loading progress (page parsed + fonts in),
-        always easing smoothly towards it
+/*  Page preloader (home page):
+      - the site's black screen with a small, wide-spaced "DYNASTY MAX 1%" in the middle
+      - the number counts 1 to 100 with the page's loading progress (page parsed + fonts in),
+        always easing smoothly towards it; never holds the page more than 3s (2.5s on phones)
       - at 100% the letters drop down and fade one after another (back-in ease, staggered),
         then the screen goes and 'dm:ready' starts the page's own animations (hero intro)
     Markup: .dm-preloader right after <body>; <html class="dm-loading"> from the head. */
@@ -13,9 +13,9 @@
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var phone = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-    var countEl = el.querySelector('.dm-pl-count');
+    var countEl = el.querySelector(".dm-pl-count");
     var MIN_MS = phone ? 1000 : 1200;      // the count always takes at least this long (never a blink)
-    var MAX_WAIT = phone ? 3500 : 6000;    // never hold the page longer than this
+    var MAX_WAIT = phone ? 2500 : 3000;    // never hold the page longer than this
     var DROP_MS = phone ? 650 : 800, DROP_SPREAD = phone ? 350 : 500;   // each letter's fall, and the stagger across all letters
     var start = performance.now();
 
@@ -51,7 +51,7 @@
         shown += (goal - shown) * Math.min(1, dt / 160);
         if (goal - shown < 1) shown = goal;
         if (goal >= 100 && now - start > MIN_MS + 500) shown = 100;   // never hang on 99
-        var n = Math.round(shown);
+        var n = Math.max(1, Math.round(shown));   // counts 1 to 100
         if (n !== drawn) { countEl.textContent = n; drawn = n; }   // only touch the DOM when it changes
         if (shown >= 100) { done = true; clearInterval(pulse); countEl.textContent = 100; setTimeout(drop, 150); }
     }

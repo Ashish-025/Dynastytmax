@@ -1,6 +1,6 @@
-/* Page preloader (home page), like usta.agency - see preloader.js:
-     a black screen with a small, thin, wide-spaced "DYNASTYMAX 0%" counting to 100%,
-     then the letters drop away one after another and the page's intro starts.
+/* Page preloader (home page) - see preloader.js:
+     a black screen with "DYNASTY MAX" and a count from 1 to 100%,
+     then the letters drop away one after another and the page shows.
    Only shown while <html> has .dm-loading (set by an inline head script), so the
    page is never blocked if JavaScript is off. */
 
@@ -9,54 +9,63 @@
 html.dm-loading,
 html.dm-loading body { overflow: hidden; }
 
-/* hold the hero's rotating words still until the preloader has gone */
-html.dm-loading .hero-rotator > span { animation-play-state: paused !important; }
-
 html.dm-loading .dm-preloader,
 .dm-preloader.is-leaving {
     position: fixed;
     inset: 0;
     z-index: 2147483000;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 22px;
     padding: 40px 0;
     background: #000;
-    transition: opacity .35s ease;
+    transition: opacity .45s ease, visibility .45s ease;
 }
-.dm-preloader.is-gone { opacity: 0; pointer-events: none; }
+.dm-preloader.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* "DYNASTYMAX 0%" - small, extra-light, spaced out */
+/* "DYNASTY MAX 1%" - small, light, spaced out */
 .dm-pl-load {
+    position: relative;
     display: flex;
     align-items: baseline;
     color: #fff;
-    font: 200 20px/1 Montserrat, Arial, sans-serif;
-    letter-spacing: 4px;
+    font: 300 20px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 5px;
     white-space: nowrap;
 }
-.dm-pl-name { margin-right: .5em; }
-.dm-pl-name em { font-style: normal; color: #671ef3; }
-.dm-pl-count { font-variant-numeric: tabular-nums; }
+.dm-pl-name { margin-right: .7em; font-weight: 600; }
+.dm-pl-name em {
+    font-style: normal;
+    margin-left: .35em;
+    background: linear-gradient(100deg, #a78bfa 0%, #c084fc 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.dm-pl-count { font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
+.dm-pl-pct { color: #a78bfa; }
 
-/* exit: every letter falls 200px and fades, one after another (delays set in preloader.js) */
+/* exit: every letter falls and fades, one after another (delays set in preloader.js) */
 .dm-pl-ch {
     display: inline-block;
     white-space: pre;
     transition: transform .8s cubic-bezier(.6, -.28, .735, .045), opacity .8s ease-in;
 }
-.dm-preloader.is-dropping .dm-pl-ch { transform: translateY(200px); opacity: 0; }
+/* "MAX" keeps its gradient letter by letter */
+.dm-pl-name em .dm-pl-ch {
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+.dm-preloader.is-dropping .dm-pl-ch { transform: translateY(200px); opacity: 0; will-change: transform, opacity; }
 
 @media (prefers-reduced-motion: reduce) {
     .dm-pl-ch { transition: none; }
 }
-
-/* the hero sits under the preloader, so it is fully shown from the start (no scroll-in fade) */
-.hero-section.dm-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-
-/* the letters' fall runs on the compositor (own layers), so a busy phone can't make it stutter */
-.dm-preloader.is-dropping .dm-pl-ch { will-change: transform, opacity; }
-/* phones: a slightly quicker fall (matches DROP_MS in preloader.js) */
+/* phones: a little smaller, and a quicker fall (matches DROP_MS in preloader.js) */
 @media (max-width: 768px), (pointer: coarse) {
+    .dm-pl-load { font-size: 16px; letter-spacing: 4px; }
     .dm-pl-ch { transition-duration: .65s, .65s; }
 }
