@@ -312,7 +312,7 @@ html[data-theme] body .site-header.hdr-v2 .nav-item.hv-wide > .dropdown-menu.hv-
     border-radius: 0;
     box-shadow: none;
     text-align: left;
-    transform: translateY(8px) !important;
+    transform: translateY(-8px) !important;   /* drops in from the header, then stays put */
 }
 html[data-theme] body .site-header.hdr-v2 .nav-item.hv-wide.open > .dropdown-menu.hv-pnav { transform: none !important; }
 @media (hover: hover) and (pointer: fine) {
@@ -831,3 +831,24 @@ html[data-theme] body .site-header.hdr-v2.hdr-light .nav-link:hover,
 html[data-theme] body .site-header.hdr-v2.hdr-light .nav-item.open > .nav-link { color: #5b36f5; opacity: 1; }
 html[data-theme] body .site-header.hdr-v2.hdr-light .mobile-menu-button span { background: #0a2540; }
 
+
+/* =========================================================
+   HEADER OVER THE HERO (<header class="site-header hdr-v2 hdr-over">): the header is
+   see-through at the top of the page, so the hero's own background (pulled up under it,
+   see security-page.css) runs behind the menu as one design. Once the page scrolls, it
+   turns into a solid bar in the hero's deep navy.
+   ========================================================= */
+html[data-theme] body .site-header.hdr-v2.hdr-over,
+html[data-theme] body .site-header.hdr-v2.hdr-over.scrolled {
+    background: rgba(7, 5, 26, .9) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(167, 139, 250, .14);
+}
+html[data-theme] body .site-header.hdr-v2.hdr-over.is-top:not(.scrolled) {
+    background: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    box-shadow: none;
+}

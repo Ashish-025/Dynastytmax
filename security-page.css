@@ -564,3 +564,10 @@ html[data-theme] body .ssi-hero .ssi-hero-visual > img { animation: ssiDrift 16s
     .ssi-cam-scan, .ssi-art-scan { animation: none; display: none; }
     html[data-theme] body .ssi-hero .ssi-hero-visual > img { animation: none; }
 }
+
+/* the hero runs up under the see-through header (header class hdr-over, header-v2.css),
+   so the header and hero are one background */
+html[data-theme] body > main > section.ssi-hero {
+    margin-top: calc(-1 * var(--hdr-h, 95px)) !important;
+    padding-top: calc(var(--hdr-h, 95px) + clamp(56px, 7vw, 96px));
+}
