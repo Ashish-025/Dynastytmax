@@ -15,7 +15,6 @@
     [data-theme="dark"] #dm-services .dm-service-icon,
     html[data-theme="dark"] body .achievements-section .stat-number,
     html body .achievements-section::after,
-    .ssi-float-button,
     .site-social-links a::after { animation: none !important; }
 
     /* background blur ("frosted glass") behind cards and panels: very costly while scrolling.

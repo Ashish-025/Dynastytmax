@@ -140,68 +140,6 @@
 .ssi-contact-inner .ssi-kicker { color: #a78bfa; }
 .ssi-contact-inner .ssi-button { flex: 0 0 auto; }
 
-.ssi-floating-actions {
-    position: fixed;
-    z-index: 10000;
-    right: 22px;
-    bottom: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    pointer-events: none;
-}
-
-.ssi-float-button {
-    position: relative;
-    display: inline-flex;
-    width: 52px;
-    min-width: 52px;
-    height: 52px;
-    min-height: 52px;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 999px;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 8px 25px rgba(0,0,0,.28);
-    pointer-events: auto;
-    animation: ssi-float-glow 2.6s ease-in-out infinite;
-    transition: transform .2s ease, filter .2s ease;
-}
-
-.ssi-float-button:hover { transform: none; filter: none; }
-.ssi-float-button svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ssi-float-button::before { position: absolute; z-index: 0; inset: -5px; border: 1px solid; border-radius: inherit; pointer-events: none; content: ""; animation: ssi-edge-pulse 2.2s ease-in-out infinite; }
-.ssi-float-button svg { position: relative; z-index: 1; }
-.ssi-float-button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.ssi-float-whatsapp { background: #25d366; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 0 16px rgba(37,211,102,.55), 0 8px 25px rgba(0,0,0,.28); }
-.ssi-float-whatsapp::before { border-color: rgba(37,211,102,.9); box-shadow: 0 0 10px rgba(37,211,102,.7), inset 0 0 7px rgba(37,211,102,.28); }
-.ssi-float-whatsapp svg { fill: currentColor; stroke: none; }
-
-.ssi-floating-actions .ssi-float-whatsapp {
-    animation: none;
-    box-shadow: 0 8px 25px rgba(0,0,0,.28);
-}
-.ssi-floating-actions .ssi-float-whatsapp::before { content: none; }
-
-.ssi-float-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-@keyframes ssi-float-glow {
-    0%, 100% { filter: brightness(1); }
-    50% { filter: brightness(1.16); }
-}
-
-@keyframes ssi-edge-pulse {
-    0%, 100% { opacity: .55; transform: scale(.98); }
-    50% { opacity: 1; transform: scale(1.1); }
-}
-
 @media (max-width: 1000px) {
     .ssi-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ssi-hero-grid { gap: 34px; }
@@ -249,8 +187,6 @@
     .ssi-product-overlay { min-height: 58%; padding: 16px; }
     .ssi-product-caption { min-height: 54px; }
     .ssi-contact-band { padding: 28px 0; }
-    .ssi-floating-actions { right: 14px; bottom: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
-    .ssi-floating-actions { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -260,9 +196,7 @@
     .ssi-service-more b,
     .ssi-product-card,
     .ssi-product-image > img,
-    .ssi-product-overlay,
-    .ssi-float-button,
-    .ssi-float-button::before { animation: none; transition: none; }
+    .ssi-product-overlay { animation: none; transition: none; }
 }
 
 @supports not (aspect-ratio: 1 / 1) {

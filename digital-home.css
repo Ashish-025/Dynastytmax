@@ -195,7 +195,10 @@ html[data-theme="dark"] .dbs-tb .tb-tile--logo:hover { border-color: rgba(167, 1
 }
 @media (max-width: 575px) {
     .dbs-home .dbs-section { padding: 70px 0; }
-    .dbs-home .dbs-headline { font-size: 40px; line-height: 52px; }
+    /* sized so the longest rotating phrase ("Professional Content.") stays on one line,
+       so the text below doesn't jump as the words change */
+    .dbs-home .dbs-headline { font-size: clamp(26px, 8.2vw, 40px); line-height: 1.3; }
+    .dbs-home .dbs-words { white-space: nowrap; }
     .dbs-services-intro h2 { font-size: 32px; line-height: 43px; }
     .dbs-gallery { gap: 16px 14px; }
     .dbs-page .inner-box .overlay-inner { bottom: 14px; padding: 8px 14px; }

@@ -17,7 +17,7 @@
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    var SKIP = ".site-header, header.header, .dm-preloader, .mobile-nav, .mega-panel, nav, dialog, [aria-modal='true'], [hidden], .dm-unb, .dm-topbar, .ssi-floating-actions";
+    var SKIP = ".site-header, header.header, .dm-preloader, .mobile-nav, .mega-panel, nav, dialog, [aria-modal='true'], [hidden], .dm-unb, .dm-topbar";
     var MOVING = "[class*='track'], [class*='marquee'], [class*='swiper'], [class*='slider'], [class*='carousel'], [class*='ticker'], [class*='viewport']";
     var CONTENT = "h1, h2, h3, h4, h5, h6, p, li, blockquote, figure, img, video, iframe, table, form, dl, details, " +
                   ".btn, a[class*='btn'], a[class*='button'], button, [class*='label'], [class*='eyebrow'], [class*='kicker']";

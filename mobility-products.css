@@ -1013,3 +1013,17 @@
 @media (max-width: 600px) {
     .products-section:has(.products-intro) .products-grid { padding-bottom: 44px; }
 }
+
+/* ---------- phones: one card per row, so give the cards a side margin, a proper photo
+   and readable text (the sizes above were for an old two-up phone grid) ---------- */
+@media (max-width: 767px) {
+    .products-section .products-grid { padding-left: 16px; padding-right: 16px; gap: 16px; }
+    .products-section .product-image-area { height: 170px; padding: 14px; }
+    .products-section .product-content { padding: 16px 18px 18px; }
+    .products-section .product-content h2 { font-size: 18px; margin-bottom: 8px; }
+    .products-section .product-content p { font-size: 14px; min-height: 0; }
+    .products-section .product-content li { font-size: 13.5px; margin-bottom: 6px; }
+    .products-section .product-content a.details { font-size: 13px; padding-top: 8px; }
+    .products-section .product-content a.details span { font-size: 16px; }
+    .products-section .badge { font-size: 10.5px; padding: 4px 9px; top: 10px; left: 10px; }
+}

@@ -182,30 +182,6 @@
     .site-social-links svg { width: 21px; height: 21px; }
     .site-social-links::after { width: 36px; flex-basis: 36px; max-width: 36px; }
 }
-/* Keep floating contact actions clear of footer controls across pages. */
-.ssi-floating-actions {
-    display: block;
-    width: 52px;
-    height: 52px;
-    gap: 0;
-    bottom: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-}
-
-.ssi-floating-actions .ssi-float-whatsapp {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
-}
-
-@media (max-width: 1000px) {
-    .ssi-floating-actions {
-        bottom: 14px;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    }
-}
-
 /* Keep the page surfaces edge-to-edge; leave inner content layouts unchanged. */
 html,
 body {
