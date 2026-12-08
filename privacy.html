@@ -710,6 +710,24 @@ html.sl-idle .sl-kit .cb .cb-chat,html.sl-idle .sl-kit .cb .cb-chat *,html.sl-id
         ["you", "Great, please send it 👍"],
         ["dm",  "Sent on WhatsApp ✅ Talk soon!"]
     ];
+    /* each service page gets a conversation about its own service (the rest keep the GPS one above) */
+    var PAGE = location.pathname;
+    if (/digital-branding/.test(PAGE)) SCRIPT = [
+        ["you", "Hi! We need a new logo and website for our shop 🛍️"],
+        ["dm",  "Hi, I'm Sparkie from Dynasty Max 👋 We design brands and build websites that bring in customers."],
+        ["you", "Can you also run our Instagram and Google ads?"],
+        ["dm",  "Yes, social media, SEO and ads, all handled by one team."],
+        ["you", "Great, please share a quote 👍"],
+        ["dm",  "Sent on WhatsApp ✅ Talk soon!"]
+    ];
+    else if (/security-surveillance/.test(PAGE)) SCRIPT = [
+        ["you", "Hi! I need CCTV for my shop and warehouse 📹"],
+        ["dm",  "Hi, I'm Sparkie from Dynasty Max 👋 We plan, install and look after CCTV across Odisha."],
+        ["you", "Can I watch the cameras on my phone?"],
+        ["dm",  "Yes, live view and motion alerts on your phone, with recording backup."],
+        ["you", "Great, please send a quote 👍"],
+        ["dm",  "Sent on WhatsApp ✅ Talk soon!"]
+    ];
     var clock = new Date();
     function stamp() { clock.setMinutes(clock.getMinutes() + 1); var h = clock.getHours(), m = clock.getMinutes(); return ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h >= 12 ? " pm" : " am"); }
     function message(who, text) {
