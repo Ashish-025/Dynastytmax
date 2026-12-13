@@ -9,7 +9,7 @@
     var MAP = {
         "AIS-140 VLTD": ["images/ais140.png", "Certified tracking for commercial and public vehicles.", "contain"],
         "Mining VTS": ["images/mining%20gps.jpg", "Live tracking built for mining fleets and i3MS.", "cover"],
-        "GPS Trackers": ["images/v5-GPS.jpg", "Know where every vehicle is, right now.", "contain"],
+        "GPS Trackers": ["images/lg300.png", "Know where every vehicle is, right now.", "contain"],
         "Fuel Sensor": ["images/dd3665_702a944f78e74d37863e2e3ce3bd6f4c~mv2.avif", "Every litre measured, every theft flagged.", "contain"],
         "Dash Camera": ["images/ee202l-1-s-jpg-500x500.webp", "A clear record of every trip.", "contain"],
         "Speed Governor": ["images/autograde-speed-governor-1000x1000.jpg", "Safe speeds, enforced on every road.", "contain"],
