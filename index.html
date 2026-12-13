@@ -1648,6 +1648,15 @@ section.dm-why *{box-sizing:border-box}
 .dm-why .dm-why-badge span{color:var(--dw-text);font-size:13px}
 @media (max-width:640px){.dm-why .dm-why-badge{left:12px;bottom:12px}}
 .dm-why .dm-why-media{isolation:isolate}
+/* phones: smaller floating cards that bob gently over the video */
+@media (max-width:640px){
+  .dm-why .dm-why-stack{height:320px}
+  .dm-why .dm-why-float{width:34%;border-width:3px;border-radius:10px}
+  .dm-why .dm-why-float--x{right:2%;top:2%;animation:dm-why-bob 3.2s ease-in-out infinite alternate}
+  .dm-why .dm-why-float--y{left:2%;bottom:2%;animation:dm-why-bob 3.2s ease-in-out -1.6s infinite alternate}
+}
+@keyframes dm-why-bob{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.dm-why .dm-why-float{animation:none}}
 .dm-why .dm-why-main video{display:block;width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:14px;box-shadow:0 30px 60px -30px rgba(40,20,110,.45);background:#0b0718}
 </style>
 <section class="dm-why" id="why-choose-us" aria-labelledby="dm-why-title">
