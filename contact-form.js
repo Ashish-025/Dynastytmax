@@ -49,6 +49,19 @@
         });
         var url = 'https://wa.me/' + form.getAttribute('data-whatsapp') +
             '?text=' + encodeURIComponent(lines.join('\n'));
+        // a copy goes to the admin panel's Enquiries (keepalive: it finishes even if this tab
+        // moves to WhatsApp); WhatsApp opens either way, so a failure here costs nothing
+        try {
+            var data = { page: location.pathname };
+            Array.prototype.forEach.call(form.querySelectorAll('input[name], textarea[name]'), function (f) {
+                data[f.name] = f.value.trim();
+            });
+            fetch('/api/enquiry', {
+                method: 'POST', keepalive: true,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).catch(function () {});
+        } catch (err) { /* old browser: WhatsApp only */ }
         // new tab on desktop (WhatsApp Web); phones hand the link to the WhatsApp app
         var win = window.open(url, '_blank');
         if (win) win.opener = null;              // the WhatsApp tab can't reach back into this page

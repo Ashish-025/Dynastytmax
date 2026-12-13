@@ -1,0 +1,287 @@
+[
+    {
+        "id":  "wetrack140",
+        "name":  "Wetrack140",
+        "badge":  "AIS140",
+        "badgeColor":  "yellow",
+        "image":  "images/ais140.png",
+        "imageAlt":  "AIS140",
+        "description":  "AIS140/ICAT-approved tracker for commercial vehicles and RTO passing.",
+        "features":  [
+                         "ICAT approved",
+                         "Dual profile eSIM",
+                         "RS232 with open firmware",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device · AIS140",
+        "homeImage":  "assets/product-cards/wetrack140.jpg?v=light"
+    },
+    {
+        "id":  "lg300",
+        "name":  "LG300",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/lg300.png",
+        "imageAlt":  "LG300",
+        "description":  "Specialized asset tracker with anti-theft features and long battery life.",
+        "features":  [
+                         "Real-time tracking data",
+                         "Real-time alerts",
+                         "Up to 15 days battery",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device",
+        "homeImage":  "assets/product-cards/lg300.jpg?v=2"
+    },
+    {
+        "id":  "pg201",
+        "name":  "PG201",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/pg201.png",
+        "imageAlt":  "PG201",
+        "description":  "Pocket-sized personal tracker with real-time data and SOS button.",
+        "features":  [
+                         "Real-time tracking",
+                         "Real-time alerts",
+                         "Up to 13 hrs battery",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device",
+        "homeImage":  "assets/product-cards/pg201.jpg?v=light"
+    },
+    {
+        "id":  "r12",
+        "name":  "R12",
+        "badge":  "New",
+        "badgeColor":  "blue",
+        "image":  "images/r12.jpg",
+        "imageAlt":  "R12 GPS Tracker",
+        "description":  "Wired vehicle GPS tracker with live location and instant alerts.",
+        "features":  [
+                         "Real-time tracking",
+                         "Real-time alerts",
+                         "Driver behavior analysis",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device · New",
+        "homeImage":  "assets/product-cards/r12.jpg?v=light"
+    },
+    {
+        "id":  "zt-4g",
+        "name":  "ZT 4G",
+        "badge":  "4G",
+        "badgeColor":  "blue",
+        "image":  "images/zt-4g.jpg?v=2",
+        "imageAlt":  "ZT 4G GPS Tracker",
+        "description":  "Compact 4G vehicle tracker with live location and instant alerts.",
+        "features":  [
+                         "4G connectivity",
+                         "Real-time tracking",
+                         "Real-time alerts",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device · 4G",
+        "homeImage":  "assets/product-cards/zt-4g.jpg?v=2"
+    },
+    {
+        "id":  "obd",
+        "name":  "OBD",
+        "badge":  "Plug \u0026 Play",
+        "badgeColor":  "green",
+        "image":  "images/obd.jpg?v=3",
+        "imageAlt":  "OBD GPS Tracker",
+        "description":  "Plug-in tracker that fits the OBD port in seconds, with no wiring.",
+        "features":  [
+                         "Plugs into the OBD port",
+                         "No wiring needed",
+                         "Real-time tracking",
+                         "Real-time alerts"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device · Plug \u0026 Play",
+        "homeImage":  "assets/product-cards/obd.jpg?v=3"
+    },
+    {
+        "id":  "vl501",
+        "name":  "VL501",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/vl501.png",
+        "imageAlt":  "VL501",
+        "description":  "Plug \u0026 play GPS tracker with a high-sensitivity chipset.",
+        "features":  [
+                         "Plug \u0026 play",
+                         "Light and compact",
+                         "High-sensitivity GPS chipset",
+                         "Offline logs"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "GPS Device · Plug \u0026 Play",
+        "homeImage":  "assets/product-cards/vl501.jpg?v=light"
+    },
+    {
+        "id":  "jc371",
+        "name":  "JC371",
+        "badge":  "New",
+        "badgeColor":  "blue",
+        "image":  "images/jc371.png",
+        "imageAlt":  "JC371",
+        "description":  "Multi-channel AI dashcam with GPS tracking and cloud storage.",
+        "features":  [
+                         "Video surveillance",
+                         "3-channel 1080p HD recording",
+                         "Visual AI algorithms",
+                         "Multiple alerts"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  true,
+        "homeLabel":  "AI Dashcam · New",
+        "homeImage":  "assets/product-cards/jc371.jpg?v=light"
+    },
+    {
+        "id":  "mining-gps",
+        "name":  "Mining GPS",
+        "badge":  "Mining",
+        "badgeColor":  "yellow",
+        "image":  "images/mining%20gps.jpg",
+        "imageAlt":  "Fastrackerz Mining GPS tracker",
+        "description":  "Rugged GPS tracker for mining trucks and dumpers, built for i3MS mineral tracking and e-Transit passes.",
+        "features":  [
+                         "Built for mining vehicles",
+                         "Real-time live tracking",
+                         "Mine geofence \u0026 route alerts",
+                         "Works with i3MS e-Transit pass"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "ee202l-dashcam",
+        "name":  "EE202L Dashcam",
+        "badge":  "New",
+        "badgeColor":  "blue",
+        "image":  "images/ee202l-1-s-jpg-500x500.webp",
+        "imageAlt":  "EE202L AI Dashcam",
+        "description":  "Smart AI dashcam that records the road and tracks the vehicle live.",
+        "features":  [
+                         "HD video recording",
+                         "GPS tracking",
+                         "Driver-assist AI alerts",
+                         "Remote live view"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "fuel-level-sensor-lls",
+        "name":  "Fuel Level Sensor (LLS)",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/dd3665_702a944f78e74d37863e2e3ce3bd6f4c~mv2.avif",
+        "imageAlt":  "Omnicomm LLS Fuel Level Sensor",
+        "description":  "Accurate in-tank fuel level sensor to monitor fuel use and stop fuel theft.",
+        "features":  [
+                         "Precise fuel level",
+                         "Fuel theft alerts",
+                         "Refuel / drain reports",
+                         "Works with GPS trackers"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "speed-governor",
+        "name":  "Speed Governor",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/autograde-speed-governor-1000x1000.jpg",
+        "imageAlt":  "Autograde Speed Governor",
+        "description":  "Speed limiting device that keeps commercial vehicles within the legal limit.",
+        "features":  [
+                         "Set speed limit",
+                         "Tamper-proof sealing",
+                         "RTO approved type",
+                         "Fits most vehicles"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "electronic-speed-limiter",
+        "name":  "Electronic Speed Limiter",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/metal-electronic-speed-governor-500x500.webp",
+        "imageAlt":  "Motozen MZ-FW7 Electronic Speed Limiting Device",
+        "description":  "Compact electronic speed limitation device for safer, compliant driving.",
+        "features":  [
+                         "Electronic speed control",
+                         "Tamper detection",
+                         "Compact, robust build",
+                         "Easy installation"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "fire-suppression-fdss",
+        "name":  "Fire Suppression (FDSS)",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/fire-detection-suppression-system-fdss-1000x1000.webp",
+        "imageAlt":  "Fire Detection and Suppression System (FDSS)",
+        "description":  "Automatic fire detection and suppression system for buses and heavy vehicles.",
+        "features":  [
+                         "Automatic detection",
+                         "Engine-bay suppression",
+                         "Driver alarm panel",
+                         "For buses and trucks"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    },
+    {
+        "id":  "reflective-tape",
+        "name":  "Reflective Tape",
+        "badge":  "",
+        "badgeColor":  "blue",
+        "image":  "images/41B6Zv325xL._SX342_SY445_QL70_FMwebp_.webp",
+        "imageAlt":  "Retro-reflective Tape",
+        "description":  "High-visibility retro-reflective tape in red, white and yellow for vehicles.",
+        "features":  [
+                         "Red, white and yellow",
+                         "High night visibility",
+                         "Weather resistant",
+                         "Helps meet road rules"
+                     ],
+        "link":  "contact.html",
+        "showOnHome":  false,
+        "homeLabel":  "",
+        "homeImage":  ""
+    }
+]

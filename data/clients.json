@@ -1,0 +1,116 @@
+[
+    {
+        "name":  "T3",
+        "caption":  "Dynasty Max client",
+        "logo":  "assets/clients/t3.png?v=2",
+        "alt":  "T3"
+    },
+    {
+        "name":  "Consortium Automobiles",
+        "caption":  "Tata Motors Dealer, Dynasty Max client",
+        "logo":  "assets/clients/tata-consortium-automobiles.png?v=2",
+        "alt":  "Tata Motors - Consortium Automobiles"
+    },
+    {
+        "name":  "TPCODL",
+        "caption":  "Power Distribution, Dynasty Max client",
+        "logo":  "assets/clients/tpcodl.png?v=2",
+        "alt":  "TPCODL"
+    },
+    {
+        "name":  "Trip \u0026 Trip",
+        "caption":  "Book the Best · Forget the Rest, Dynasty Max client",
+        "logo":  "assets/clients/trip-and-trip.png?v=2",
+        "alt":  "Trip and Trip"
+    },
+    {
+        "name":  "Trendy",
+        "caption":  "High Selection · Higher Collection, Dynasty Max client",
+        "logo":  "assets/clients/trendy.png?v=2",
+        "alt":  "Trendy"
+    },
+    {
+        "name":  "Butterfly Creation",
+        "caption":  "Dynasty Max client",
+        "logo":  "assets/clients/butterfly-creation.png?v=2",
+        "alt":  "Butterfly Creation"
+    },
+    {
+        "name":  "The Urbanest",
+        "caption":  "Hotel · Travel · Cloud Kitchen, Dynasty Max client",
+        "logo":  "assets/clients/the-urbanest.png?v=2",
+        "alt":  "The Urbanest"
+    },
+    {
+        "name":  "Vigo Explore",
+        "caption":  "Travel \u0026 Hospitality, Dynasty Max client",
+        "logo":  "assets/clients/vigo-explore.png?v=2",
+        "alt":  "Vigo Explore"
+    },
+    {
+        "name":  "DA",
+        "caption":  "Dynasty Max client",
+        "logo":  "assets/clients/da.png?v=2",
+        "alt":  "DA"
+    },
+    {
+        "name":  "Adi Cake Cafe",
+        "caption":  "Bakery \u0026 Cafe, Dynasty Max client",
+        "logo":  "assets/clients/adi-cake-cafe.png?v=2",
+        "alt":  "Adi Cake Cafe"
+    },
+    {
+        "name":  "AK Event",
+        "caption":  "Event Management, Dynasty Max client",
+        "logo":  "assets/clients/ak-event.png?v=2",
+        "alt":  "AK Event"
+    },
+    {
+        "name":  "Digital Creation",
+        "caption":  "Creative Studio, Dynasty Max client",
+        "logo":  "assets/clients/digital-creation.png?v=2",
+        "alt":  "Digital Creation"
+    },
+    {
+        "name":  "Liyansh Fitness",
+        "caption":  "Shape Up With Style, Dynasty Max client",
+        "logo":  "assets/clients/liyansh-fitness.png?v=2",
+        "alt":  "Liyansh Fitness"
+    },
+    {
+        "name":  "Nivanshi Travels",
+        "caption":  "Your Trip. Our Priority, Dynasty Max client",
+        "logo":  "assets/clients/nivanshi-travels.png?v=2",
+        "alt":  "Nivanshi Travels"
+    },
+    {
+        "name":  "Odishaaah!",
+        "caption":  "Dynasty Max client",
+        "logo":  "assets/clients/odishaaah.png?v=2",
+        "alt":  "Odishaaah!"
+    },
+    {
+        "name":  "Prabhushree English Medium School",
+        "caption":  "Malatipatpur · Puri, Dynasty Max client",
+        "logo":  "assets/clients/prabhushree-school.png?v=2",
+        "alt":  "Prabhushree English Medium School"
+    },
+    {
+        "name":  "RSV Bike Rental",
+        "caption":  "Bike Rental, Dynasty Max client",
+        "logo":  "assets/clients/rsv-bike-rental.png?v=2",
+        "alt":  "RSV Bike Rental"
+    },
+    {
+        "name":  "Sri Durga Condev Pvt Ltd",
+        "caption":  "Dynasty Max client",
+        "logo":  "assets/clients/sri-durga-condev.png?v=2",
+        "alt":  "Sri Durga Condev Pvt Ltd"
+    },
+    {
+        "name":  "Sipa Sarubali Auto Chalaka Sangha",
+        "caption":  "Auto Drivers\u0027 Association, Dynasty Max client",
+        "logo":  "assets/clients/ssacs.png?v=2",
+        "alt":  "Sipa Sarubali Auto Chalaka Sangha"
+    }
+]

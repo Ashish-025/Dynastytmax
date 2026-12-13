@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dynasty Max Admin</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- log in -->
+<main class="login" id="login" hidden>
+    <form class="login-card" id="loginForm" autocomplete="on">
+        <div class="brand"><b>DYNASTY</b> <span>MAX</span></div>
+        <h1>Admin panel</h1>
+        <p class="muted">Log in to manage products, client logos, photos and enquiries.</p>
+        <label class="field">Password
+            <input type="password" name="password" id="password" autocomplete="current-password" required autofocus>
+        </label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+</main>
+
+<!-- the panel -->
+<div class="app" id="app" hidden>
+    <aside class="sidebar">
+        <div class="brand"><b>DYNASTY</b> <span>MAX</span><small>Admin</small></div>
+        <nav class="nav" id="nav">
+            <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg>Dashboard</a>
+            <a href="#products" data-view="products"><svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4v10l8 4 8-4zM12 12l8-4M12 12v9M12 12L4 8"/></svg>Products<i class="dot" data-dirty="products"></i></a>
+            <a href="#clients" data-view="clients"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9h4v6H7zM14 10h4M14 14h4"/></svg>Client logos<i class="dot" data-dirty="clients"></i></a>
+            <a href="#media" data-view="media"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Photos &amp; video<i class="dot" data-dirty="media"></i></a>
+            <a href="#enquiries" data-view="enquiries"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Enquiries<b class="count" id="unreadCount" hidden></b></a>
+        </nav>
+        <div class="sidebar-foot">
+            <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">View website &#8599;</a>
+            <button class="btn btn-ghost btn-sm" id="logout" type="button">Log out</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <h1 id="viewTitle">Dashboard</h1>
+            <div class="topbar-actions" id="viewActions"></div>
+        </header>
+        <div class="view" id="view" aria-live="polite"></div>
+    </main>
+
+    <!-- shown while a section has changes that are not live yet -->
+    <div class="publish-bar" id="publishBar" hidden>
+        <span id="publishText">You have unpublished changes.</span>
+        <button class="btn btn-ghost" id="discardBtn" type="button">Discard</button>
+        <button class="btn btn-primary" id="publishBtn" type="button">Publish to website</button>
+    </div>
+</div>
+
+<dialog class="dialog" id="dialog"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="admin.js?v=1"></script>
+</body>
+</html>
